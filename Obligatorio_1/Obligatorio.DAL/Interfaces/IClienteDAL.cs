@@ -1,4 +1,5 @@
-﻿using Obligatorio.Entities;
+﻿using System.Collections.Generic;
+using Obligatorio.Entities;
 
 namespace Obligatorio.DAL.Interfaces
 {

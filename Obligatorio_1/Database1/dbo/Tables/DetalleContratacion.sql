@@ -1,8 +1,8 @@
 ﻿CREATE TABLE [dbo].[DetalleContratacion] (
-    [IDDetalleContratacion] NUMERIC (3) NOT NULL,
-    [IDContratacion]        NUMERIC (3) NOT NULL,
+    [IDDetalleContratacion] INT IDENTITY(1,1) NOT NULL,
+    [IDContratacion]        INT NOT NULL,
     [Cantidad]              INT         NOT NULL,
-    [PrecioUnitario]        INT         NOT NULL,
+    [PrecioUnitario]        DECIMAL(10,2)         NOT NULL,
     PRIMARY KEY CLUSTERED ([IDDetalleContratacion] ASC, [IDContratacion] ASC)
 );
 

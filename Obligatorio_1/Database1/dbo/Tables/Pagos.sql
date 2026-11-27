@@ -1,10 +1,11 @@
 ﻿CREATE TABLE [dbo].[Pagos] (
-    [IDPagos]            NUMERIC (3)  NULL,
+    [IDPago]            INT IDENTITY(1,1) NOT NULL,
     [Fecha]              DATE         NOT NULL,
-    [Importe]            INT          NOT NULL,
+    [Importe]            DECIMAL(10,2)          NOT NULL,
     [Metodo]             VARCHAR (20) NOT NULL,
-    [Observacion]        VARCHAR (60) NULL,
-    [IDTipoEquipamiento] NUMERIC (3)  NULL,
-    FOREIGN KEY ([IDTipoEquipamiento]) REFERENCES [dbo].[TipoEquipamiento] ([IDTipoEquipamiento])
+    [Observacion]    VARCHAR (60) NULL,
+    [IDContratacion] INT NOT NULL,
+    PRIMARY KEY CLUSTERED ([IDPago] ASC),
+    FOREIGN KEY ([IDContratacion]) REFERENCES [dbo].[Contratacion] ([IDContratacion])
 );
 

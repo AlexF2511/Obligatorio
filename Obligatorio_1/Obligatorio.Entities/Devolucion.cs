@@ -11,5 +11,6 @@
         public string Faltantes { get; set; }
         public bool RequiereMantenimiento { get; set; }
         public decimal CargosAdicionales { get; set; }
+        public string Ubicacion { get; set; }
     }
 }

@@ -70,8 +70,6 @@
     <Build Include="dbo\Tables\CaracteristicasEquipo.sql" />
     <Build Include="dbo\Tables\Equi_DetCont.sql" />
     <Build Include="dbo\Tables\Equi_Prov.sql" />
-    <Build Include="dbo\Tables\Cont_Dev.sql" />
-    <Build Include="dbo\Tables\Sol_Cont.sql" />
     <Build Include="dbo\Tables\TipoCliente.sql" />
     <Build Include="dbo\Tables\Cliente.sql" />
     <Build Include="dbo\Tables\Eventos.sql" />

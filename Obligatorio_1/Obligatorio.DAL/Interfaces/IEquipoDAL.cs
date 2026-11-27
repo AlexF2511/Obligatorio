@@ -9,6 +9,7 @@ namespace Obligatorio.DAL.Interfaces
     {
         void Insertar(Equipo equipo);
         void Modificar(Equipo equipo);
+        List<Equipo> ListarTodos();
         List<Equipo> ListarPorTipo(int idTipoEquipamiento);
         int ObtenerCantidadDisponible(int idTipoEquipamiento, DateTime fechaInicio, DateTime fechaFin);
     }

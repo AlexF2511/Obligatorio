@@ -8,7 +8,9 @@
         public string Telefono { get; set; }
         public string Email { get; set; }
         public string Direccion {  get; set; }
-        public bool Activo { get; set; }
+
         public int IdTipoCliente { get; set; }
+        public bool Activo { get; set; }
+        public TipoCliente TipoCliente { get; set; }
     }
 }

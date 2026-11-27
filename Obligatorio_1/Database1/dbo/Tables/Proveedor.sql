@@ -1,5 +1,5 @@
 ﻿CREATE TABLE [dbo].[Proveedor] (
-    [IDProveedor] NUMERIC (3)  NOT NULL,
+    [IDProveedor] INT IDENTITY(1,1)  NOT NULL,
     [Nombre]      VARCHAR (30) NOT NULL,
     [RUT]         VARCHAR (15) NOT NULL,
     [Telefono]    VARCHAR (15) NOT NULL,
