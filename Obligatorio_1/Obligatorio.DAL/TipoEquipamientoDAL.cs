@@ -10,17 +10,14 @@ namespace Obligatorio.DAL
 {
     public class TipoEquipamientoDAL : ITipoEquipamientoDAL
     {
-        private string CONNECTION_STRING =
-            "Data Source=FRIPPCHICO\\SQLEXPRESS;Initial Catalog=ObligatorioProgramacion2;Integrated Security=True;TrustServerCertificate=True";
-
         public void Insertar(TipoEquipamiento tipoEquipamiento)
         {
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             try
             {
                 connection.Open();
-                string sql = @"INSERT INTO TipoEquipamiento (Nombre, Descripcion, EsIndividual) 
-                               VALUES (@Nombre, @Descripcion, @EsIndividual)";
+                string sql = @"insert into TipoEquipamiento (Nombre, Descripcion, EsIndividual) 
+                               values (@Nombre, @Descripcion, @EsIndividual)";
 
                 SqlCommand comando = new SqlCommand(sql, connection);
                 comando.Parameters.AddWithValue("@Nombre", tipoEquipamiento.Nombre);
@@ -34,20 +31,24 @@ namespace Obligatorio.DAL
             }
             finally
             {
-                if (connection.State == ConnectionState.Open) connection.Close();
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
         }
 
         public List<TipoEquipamiento> ListarTodos()
         {
             List<TipoEquipamiento> lista = new List<TipoEquipamiento>();
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             SqlDataReader lector = null;
 
             try
             {
                 connection.Open();
-                string sql = "SELECT IDTipoEquipamiento, Nombre, Descripcion, EsIndividual FROM TipoEquipamiento";
+                string sql = "select IDTipoEquipamiento, Nombre, Descripcion, EsIndividual " +
+                    "         from TipoEquipamiento";
                 SqlCommand comando = new SqlCommand(sql, connection);
 
                 lector = comando.ExecuteReader();
@@ -69,8 +70,14 @@ namespace Obligatorio.DAL
             }
             finally
             {
-                if (lector != null && !lector.IsClosed) lector.Close();
-                if (connection.State == ConnectionState.Open) connection.Close();
+                if (lector != null && !lector.IsClosed)
+                {
+                    lector.Close();
+                }
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
             return lista;
         }

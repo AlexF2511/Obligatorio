@@ -11,16 +11,14 @@ namespace Obligatorio.DAL
 {
     public class EquipoDAL : IEquipoDAL
     {
-        private string CONNECTION_STRING =
-            "Data Source=FRIPPCHICO\\SQLEXPRESS;Initial Catalog=ObligatorioProgramacion2;Integrated Security=True;TrustServerCertificate=True";
         public void Insertar(Equipo equipo)
         {
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             try
             {
                 connection.Open();
                 string sql = @"insert into Equipo (Codigo, Estado, FechaAdquisicion, Observacion, IDTipoEquipamiento, IDDeposito)
-                                values (@Codigo, @Estado, @FechaAdquisicion, @Observacion, @IDTipoEquipamiento, @IDDeposito)";
+                               values (@Codigo, @Estado, @FechaAdquisicion, @Observacion, @IDTipoEquipamiento, @IDDeposito)";
                 SqlCommand comando = new SqlCommand(sql, connection);
                 comando.Parameters.AddWithValue("@Codigo", equipo.Codigo);
                 comando.Parameters.AddWithValue("@Estado", equipo.Estado.ToString());
@@ -37,21 +35,23 @@ namespace Obligatorio.DAL
             finally
             {
                 if (connection.State == ConnectionState.Open)
+                {
                     connection.Close();
+                }
             }
         }
 
         public List<Equipo> ListarTodos()
         {
             List<Equipo> lista = new List<Equipo>();
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             SqlDataReader lector = null;
 
             try
             {
                 connection.Open();
-                string sql = "select IDEquipo, Codigo, Estado, FechaAdquisicion, Observacion, IDTipoEquipamiento, IDDeposito" +
-                              " from Equipo";
+                string sql = "select IDEquipo, Codigo, Estado, FechaAdquisicion, Observacion, IDTipoEquipamiento, IDDeposito " +
+                             "from Equipo";
                 SqlCommand comando = new SqlCommand(sql, connection);
                 lector = comando.ExecuteReader();
 
@@ -80,8 +80,14 @@ namespace Obligatorio.DAL
             }
             finally
             {
-                if (lector != null && !lector.IsClosed) lector.Close();
-                if (connection.State == ConnectionState.Open) connection.Close();
+                if (lector != null && !lector.IsClosed)
+                {
+                    lector.Close();
+                }
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
 
             return lista;
@@ -90,14 +96,15 @@ namespace Obligatorio.DAL
         public List<Equipo> ListarPorTipo(int idTipoEquipamiento)
         {
             List<Equipo> lista = new List<Equipo>();
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             SqlDataReader lector = null;
 
             try
             {
                 connection.Open();
-                string sql = "select IDEquipo, Codigo, Estado, FechaAdquisicion, Observacion, IDTipoEquipamiento, IDDeposito" +
-                               " from Equipo where IDTipoEquipamiento = @IDTipo";
+                string sql = "select IDEquipo, Codigo, Estado, FechaAdquisicion, Observacion, IDTipoEquipamiento, IDDeposito " +
+                             "from Equipo " +
+                             "where IDTipoEquipamiento = @IDTipo";
                 SqlCommand comando = new SqlCommand(sql, connection);
                 comando.Parameters.AddWithValue("@IDTipo", idTipoEquipamiento);
 
@@ -131,27 +138,32 @@ namespace Obligatorio.DAL
             }
             finally
             {
-                if (lector != null && !lector.IsClosed) lector.Close();
-                if (connection.State == ConnectionState.Open) connection.Close();
+                if (lector != null && !lector.IsClosed)
+                {
+                    lector.Close();
+                }
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
-
             return lista;
         }
 
         public void Modificar(Equipo equipo)
         {
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             try
             {
                 connection.Open();
-                string sql = @"UPDATE Equipo 
-                       SET Codigo = @Codigo, 
-                           Estado = @Estado, 
-                           FechaAdquisicion = @FechaAdquisicion, 
-                           Observacion = @Observacion, 
-                           IDTipoEquipamiento = @IDTipoEquipamiento, 
-                           IDDeposito = @IDDeposito 
-                       WHERE IDEquipo = @IDEquipo";
+                string sql = @"update Equipo 
+                               set Codigo = @Codigo, 
+                               Estado = @Estado, 
+                               FechaAdquisicion = @FechaAdquisicion, 
+                               Observacion = @Observacion, 
+                               IDTipoEquipamiento = @IDTipoEquipamiento, 
+                               IDDeposito = @IDDeposito 
+                               where IDEquipo = @IDEquipo";
 
                 SqlCommand comando = new SqlCommand(sql, connection);
                 comando.Parameters.AddWithValue("@Codigo", equipo.Codigo);
@@ -159,9 +171,13 @@ namespace Obligatorio.DAL
                 comando.Parameters.AddWithValue("@FechaAdquisicion", equipo.FechaAdquisicion);
 
                 if (string.IsNullOrWhiteSpace(equipo.Observacion))
+                {
                     comando.Parameters.AddWithValue("@Observacion", DBNull.Value);
+                }
                 else
+                {
                     comando.Parameters.AddWithValue("@Observacion", equipo.Observacion);
+                }
 
                 comando.Parameters.AddWithValue("@IDTipoEquipamiento", equipo.IdTipoEquipamiento);
                 comando.Parameters.AddWithValue("@IDDeposito", equipo.IdDeposito);
@@ -176,14 +192,16 @@ namespace Obligatorio.DAL
             finally
             {
                 if (connection.State == ConnectionState.Open)
+                {
                     connection.Close();
+                }
             }
         }
 
         public int ObtenerCantidadDisponible(int idTipoEquipamiento, DateTime fechaInicio, DateTime fechaFin)
         {
             int cantidadDisponible = 0;
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             SqlDataReader lector = null;
 
             try
@@ -192,9 +210,9 @@ namespace Obligatorio.DAL
                 string sql = @"select e.IDEquipo 
                                 from Equipo e
                                 where e.IDTipoEquipamiento = @IDTipo
-                                and e.IDEquipo NOT IN (select ec.IDEquipo 
-                                                     from Equi_DetCont ec inner join Contratacion c on ec.IDContratacion = c.IDContratacion
-                                                     where c.FechaInicio <= @FechaFin AND c.FechaFin >= @FechaInicio
+                                and e.IDEquipo not in (select ec.IDEquipo 
+                                                       from Equi_DetCont ec inner join Contratacion c on ec.IDContratacion = c.IDContratacion
+                                                       where c.FechaInicio <= @FechaFin and c.FechaFin >= @FechaInicio
                  )";
 
                 SqlCommand comando = new SqlCommand(sql, connection);
@@ -214,8 +232,14 @@ namespace Obligatorio.DAL
             }
             finally
             {
-                if (lector != null && !lector.IsClosed) lector.Close();
-                if (connection.State == ConnectionState.Open) connection.Close();
+                if (lector != null && !lector.IsClosed)
+                {
+                    lector.Close();
+                }
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
 
             return cantidadDisponible;

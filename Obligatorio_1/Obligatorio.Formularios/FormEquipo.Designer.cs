@@ -43,6 +43,7 @@
             btnGuardar = new Button();
             btnListar = new Button();
             dgvEquipos = new DataGridView();
+            btnModificar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvEquipos).BeginInit();
             SuspendLayout();
             // 
@@ -60,7 +61,7 @@
             txtCodigo.Location = new Point(32, 42);
             txtCodigo.Name = "txtCodigo";
             txtCodigo.Size = new Size(334, 27);
-            txtCodigo.TabIndex = 1;
+            txtCodigo.TabIndex = 0;
             // 
             // lblObservacion
             // 
@@ -77,14 +78,14 @@
             txtObservacion.Multiline = true;
             txtObservacion.Name = "txtObservacion";
             txtObservacion.Size = new Size(334, 90);
-            txtObservacion.TabIndex = 3;
+            txtObservacion.TabIndex = 1;
             // 
             // dtpFecha
             // 
             dtpFecha.Location = new Point(32, 222);
             dtpFecha.Name = "dtpFecha";
             dtpFecha.Size = new Size(334, 27);
-            dtpFecha.TabIndex = 4;
+            dtpFecha.TabIndex = 2;
             // 
             // lblFecha
             // 
@@ -101,7 +102,7 @@
             cbTipoEquipamiento.Location = new Point(422, 42);
             cbTipoEquipamiento.Name = "cbTipoEquipamiento";
             cbTipoEquipamiento.Size = new Size(151, 28);
-            cbTipoEquipamiento.TabIndex = 6;
+            cbTipoEquipamiento.TabIndex = 3;
             // 
             // lblTipoEquipamiento
             // 
@@ -127,7 +128,7 @@
             cbDeposito.Location = new Point(422, 107);
             cbDeposito.Name = "cbDeposito";
             cbDeposito.Size = new Size(151, 28);
-            cbDeposito.TabIndex = 8;
+            cbDeposito.TabIndex = 4;
             // 
             // lblEstado
             // 
@@ -144,24 +145,24 @@
             cbEstado.Location = new Point(422, 178);
             cbEstado.Name = "cbEstado";
             cbEstado.Size = new Size(151, 28);
-            cbEstado.TabIndex = 10;
+            cbEstado.TabIndex = 5;
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(210, 255);
+            btnGuardar.Location = new Point(144, 255);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(94, 29);
-            btnGuardar.TabIndex = 12;
+            btnGuardar.TabIndex = 6;
             btnGuardar.Text = "Guardar Equipo";
             btnGuardar.UseVisualStyleBackColor = true;
             btnGuardar.Click += btnGuardar_Click;
             // 
             // btnListar
             // 
-            btnListar.Location = new Point(325, 255);
+            btnListar.Location = new Point(259, 255);
             btnListar.Name = "btnListar";
-            btnListar.Size = new Size(94, 29);
-            btnListar.TabIndex = 13;
+            btnListar.Size = new Size(111, 29);
+            btnListar.TabIndex = 7;
             btnListar.Text = "Listar Equipo";
             btnListar.UseVisualStyleBackColor = true;
             btnListar.Click += btnListar_Click;
@@ -169,17 +170,29 @@
             // dgvEquipos
             // 
             dgvEquipos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEquipos.Location = new Point(14, 325);
+            dgvEquipos.Location = new Point(14, 290);
             dgvEquipos.Name = "dgvEquipos";
+            dgvEquipos.RowHeadersVisible = false;
             dgvEquipos.RowHeadersWidth = 51;
-            dgvEquipos.Size = new Size(595, 118);
+            dgvEquipos.Size = new Size(595, 153);
             dgvEquipos.TabIndex = 14;
+            // 
+            // btnModificar
+            // 
+            btnModificar.Location = new Point(376, 255);
+            btnModificar.Name = "btnModificar";
+            btnModificar.Size = new Size(136, 29);
+            btnModificar.TabIndex = 8;
+            btnModificar.Text = "Modificar Equipo";
+            btnModificar.UseVisualStyleBackColor = true;
+            btnModificar.Click += this.btnModificar_Click;
             // 
             // FormEquipo
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(621, 455);
+            Controls.Add(btnModificar);
             Controls.Add(dgvEquipos);
             Controls.Add(btnListar);
             Controls.Add(btnGuardar);
@@ -221,5 +234,6 @@
         private Button btnGuardar;
         private Button btnListar;
         private DataGridView dgvEquipos;
+        private Button btnModificar;
     }
 }

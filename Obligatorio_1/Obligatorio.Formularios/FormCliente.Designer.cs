@@ -76,9 +76,9 @@
             lblDocumento.AutoSize = true;
             lblDocumento.Location = new Point(12, 68);
             lblDocumento.Name = "lblDocumento";
-            lblDocumento.Size = new Size(90, 20);
+            lblDocumento.Size = new Size(123, 20);
             lblDocumento.TabIndex = 8;
-            lblDocumento.Text = "Documento:";
+            lblDocumento.Text = "Documento/RUT:";
             // 
             // txtDocumento
             // 

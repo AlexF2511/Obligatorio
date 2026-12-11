@@ -7,11 +7,9 @@ namespace Obligatorio.DAL
 {
     public class ClienteDAL : IClienteDAL
     {
-        private string CONNECTION_STRING =
-            "Data Source=FRIPPCHICO\\SQLEXPRESS;Initial Catalog=ObligatorioProgramacion2;Integrated Security=True;TrustServerCertificate=True";
         public void Insertar(Cliente cliente)
         {
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
 
             try
             {
@@ -45,13 +43,14 @@ namespace Obligatorio.DAL
         public List<Cliente> ListarTodos()
         {
             List<Cliente> lista = new List<Cliente>();
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             SqlDataReader lector = null;
 
             try
             {
                 connection.Open();
-                string sql = "SELECT IDCliente, Nombre, Documento, Telefono, Email, Direccion, IDTipoCliente, Activo FROM Cliente";
+                string sql = "select IDCliente, Nombre, Documento, Telefono, Email, Direccion, IDTipoCliente, Activo " +
+                    "         from Cliente";
                 SqlCommand comando = new SqlCommand(sql, connection);
 
                 lector = comando.ExecuteReader();
@@ -86,17 +85,18 @@ namespace Obligatorio.DAL
                     connection.Close();
                 }
             }
-
             return lista;
         }
 
         public void Desactivar(int idCliente)
         {
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             try
             {
                 connection.Open();
-                string sql = "update Cliente set Activo = 0 where IDCliente = @IDCliente";
+                string sql = "update Cliente " +
+                    "         set Activo = 0 " +
+                    "         where IDCliente = @IDCliente";
 
                 SqlCommand comando = new SqlCommand(sql, connection);
                 comando.Parameters.AddWithValue("@IDCliente", idCliente);
@@ -105,30 +105,32 @@ namespace Obligatorio.DAL
             }
             catch (Exception ex)
             {
-                throw new Exception("Error al desactivar el cliente: " + ex.Message);
+                throw new Exception("Error al desactivar al cliente: " + ex.Message);
             }
             finally
             {
-                if (connection.State == ConnectionState.Open) connection.Close();
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
         }
 
         public void Modificar(Cliente cliente)
         {
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             try
             {
                 connection.Open();
-                string sql = @"UPDATE Cliente 
-                       SET Nombre = @Nombre, 
-                           Documento = @Documento, 
-                           Telefono = @Telefono, 
-                           Email = @Email, 
-                           Direccion = @Direccion, 
-                           IDTipoCliente = @IDTipoCliente, 
-                           Activo = @Activo 
-                       WHERE IDCliente = @IDCliente";
-
+                string sql = @"update Cliente 
+                               set Nombre = @Nombre, 
+                               Documento = @Documento, 
+                               Telefono = @Telefono, 
+                               Email = @Email, 
+                               Direccion = @Direccion, 
+                               IDTipoCliente = @IDTipoCliente, 
+                               Activo = @Activo 
+                               where IDCliente = @IDCliente";
                 SqlCommand comando = new SqlCommand(sql, connection);
                 comando.Parameters.AddWithValue("@Nombre", cliente.Nombre);
                 comando.Parameters.AddWithValue("@Documento", cliente.Documento);
@@ -142,25 +144,29 @@ namespace Obligatorio.DAL
             }
             catch (Exception ex)
             {
-                throw new Exception("Error al modificar el cliente: " + ex.Message);
+                throw new Exception("Error al modificar al cliente: " + ex.Message);
             }
             finally
             {
-                if (connection.State == ConnectionState.Open) connection.Close();
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
         }
 
         public Cliente ObtenerPorId(int idCliente)
         {
             Cliente cliente = null;
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             SqlDataReader lector = null;
 
             try
             {
                 connection.Open();
                 string sql = "select IDCliente, Nombre, Documento, Telefono, Email, Direccion, IDTipoCliente, Activo " +
-                                "from Cliente where IDCliente = @IDCliente";
+                             "from Cliente " +
+                             "where IDCliente = @IDCliente";
                 SqlCommand comando = new SqlCommand(sql, connection);
                 comando.Parameters.AddWithValue("@IDCliente", idCliente);
 
@@ -180,12 +186,18 @@ namespace Obligatorio.DAL
             }
             catch (Exception ex)
             {
-                throw new Exception("Error al obtener el cliente: " + ex.Message);
+                throw new Exception("Error al obtener al cliente: " + ex.Message);
             }
             finally
             {
-                if (lector != null && !lector.IsClosed) lector.Close();
-                if (connection.State == ConnectionState.Open) connection.Close();
+                if (lector != null && !lector.IsClosed)
+                {
+                    lector.Close();
+                }
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
 
             return cliente;

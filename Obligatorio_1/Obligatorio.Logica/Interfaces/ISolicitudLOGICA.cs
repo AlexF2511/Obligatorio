@@ -8,5 +8,6 @@ namespace Obligatorio.Logica.Interfaces
         bool VerificarDisponibilidad(Solicitud solicitud);
         void AceptarSolicitud(int idSolicitud);
         void RechazarSolicitud(int idSolicitud, string motivo);
+        List<Solicitud> ObtenerTodos();
     }
 }

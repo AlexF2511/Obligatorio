@@ -13,6 +13,7 @@ namespace Obligatorio.Formularios
 {
     public partial class FormEquipo : Form
     {
+        private int idEquipoSeleccionado = 0;
         public FormEquipo()
         {
             InitializeComponent();
@@ -44,33 +45,37 @@ namespace Obligatorio.Formularios
         {
             try
             {
-                if (cbDeposito.SelectedValue == null || cbTipoEquipamiento.SelectedValue == null)
-                {
-                    MessageBox.Show("Debe seleccionar un depósito y un tipo de equipo.");
-                    return;
-                }
-
-                Equipo nuevoEquipo = new Equipo();
-                nuevoEquipo.Codigo = txtCodigo.Text;
-                nuevoEquipo.Observacion = txtObservacion.Text;
-                nuevoEquipo.FechaAdquisicion = dtpFecha.Value;
-
-                nuevoEquipo.IdDeposito = Convert.ToInt32(cbDeposito.SelectedValue);
-                nuevoEquipo.IdTipoEquipamiento = Convert.ToInt32(cbTipoEquipamiento.SelectedValue);
-
-                nuevoEquipo.Estado = (EstadoEquipo)cbEstado.SelectedItem;
-
+                Equipo equipo = new Equipo();
+                equipo.Codigo = txtCodigo.Text;
+                equipo.Observacion = txtObservacion.Text;
+                equipo.FechaAdquisicion = dtpFecha.Value;
+                equipo.IdDeposito = Convert.ToInt32(cbDeposito.SelectedValue);
+                equipo.IdTipoEquipamiento = Convert.ToInt32(cbTipoEquipamiento.SelectedValue);
+                equipo.Estado = (EstadoEquipo)cbEstado.SelectedItem;
 
                 EquipoLOGICA logica = new EquipoLOGICA();
-                logica.Guardar(nuevoEquipo);
 
-                MessageBox.Show("Equipo guardado con éxito.");
+                if (idEquipoSeleccionado == 0)
+                {
+                    logica.Guardar(equipo);
+                    MessageBox.Show("Equipo guardado con éxito.");
+                }
+                else
+                {
+                    equipo.IdEquipo = idEquipoSeleccionado;
+                    logica.Modificar(equipo);
+                    MessageBox.Show("Equipo modificado con éxito.");
+
+                    idEquipoSeleccionado = 0;
+                }
+
+                btnListar_Click(null, null);
                 txtCodigo.Clear();
                 txtObservacion.Clear();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al guardar: " + ex.Message);
+                MessageBox.Show("Error: " + ex.Message);
             }
         }
 
@@ -90,6 +95,28 @@ namespace Obligatorio.Formularios
             catch (Exception ex)
             {
                 MessageBox.Show("Error al listar: " + ex.Message);
+            }
+        }
+
+        private void btnModificar_Click(object sender, EventArgs e)
+        {
+            if (dgvEquipos.CurrentRow != null)
+            {
+                DataGridViewRow fila = dgvEquipos.CurrentRow;
+                idEquipoSeleccionado = Convert.ToInt32(fila.Cells["IdEquipo"].Value);
+                txtCodigo.Text = fila.Cells["Codigo"].Value.ToString();
+                txtObservacion.Text = fila.Cells["Observacion"].Value?.ToString() ?? "";
+                dtpFecha.Value = Convert.ToDateTime(fila.Cells["FechaAdquisicion"].Value);
+                cbDeposito.SelectedValue = Convert.ToInt32(fila.Cells["IdDeposito"].Value);
+                cbTipoEquipamiento.SelectedValue = Convert.ToInt32(fila.Cells["IdTipoEquipamiento"].Value);
+                string estadoString = fila.Cells["Estado"].Value.ToString();
+                cbEstado.SelectedItem = (EstadoEquipo)Enum.Parse(typeof(EstadoEquipo), estadoString);
+
+                MessageBox.Show("Equipo cargado. Modifique los datos y presione Guardar.");
+            }
+            else
+            {
+                MessageBox.Show("Por favor, seleccione un equipo de la grilla primero.");
             }
         }
     }

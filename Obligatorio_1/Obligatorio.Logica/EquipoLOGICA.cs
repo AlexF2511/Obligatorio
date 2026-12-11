@@ -61,11 +61,11 @@ namespace Obligatorio.Logica
         {
             if (string.IsNullOrWhiteSpace(equipo.Codigo))
             {
-                throw new Exception("El código del equipo es obligatorio.");
+                throw new Exception("El codigo del equipo es obligatorio.");
             }
             if (equipo.IdDeposito <= 0 || equipo.IdTipoEquipamiento <= 0)
             {
-                throw new Exception("Debe seleccionar un depósito y un tipo de equipamiento válido.");
+                throw new Exception("Debe seleccionar un deposito y un tipo de equipamiento valido.");
             }
         }
     }

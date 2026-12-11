@@ -10,12 +10,9 @@ namespace Obligatorio.DAL
 {
     public class DepositoDAL : IDepositoDAL
     {
-        private string CONNECTION_STRING = 
-            "Data Source=FRIPPCHICO\\SQLEXPRESS;Initial Catalog=ObligatorioProgramacion2;Integrated Security=True;TrustServerCertificate=True";
-
         public void Insertar(Deposito deposito)
         {
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             try
             {
                 connection.Open();
@@ -35,20 +32,22 @@ namespace Obligatorio.DAL
             finally
             {
                 if(connection.State == ConnectionState.Open)
+                {
                     connection.Close();
+                }
             }
         }
 
         public List<Deposito> ListarTodos()
         {
             List<Deposito> lista = new List<Deposito>();
-            SqlConnection connection = new SqlConnection(CONNECTION_STRING);
+            SqlConnection connection = Conexion.ObtenerConexion();
             SqlDataReader lector = null;
             try
             {
                 connection.Open();
                 string sql = "select IdDeposito, Nombre, Direccion, Descripcion " +
-                    "           from Deposito";
+                    "         from Deposito";
                 SqlCommand comando = new SqlCommand(sql, connection);
                 lector = comando.ExecuteReader();
 
@@ -69,8 +68,13 @@ namespace Obligatorio.DAL
             finally
             {
                 if (lector != null && !lector.IsClosed)
+                {
                     lector.Close();
-                if (connection.State == ConnectionState.Open) connection.Close();
+                }
+                if (connection.State == ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
             return lista;
         }

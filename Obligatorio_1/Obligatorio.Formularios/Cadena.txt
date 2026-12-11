@@ -1,0 +1,1 @@
+﻿Data Source=FRIPPCHICO\SQLEXPRESS;Initial Catalog=ObligatorioProgramacion2;Integrated Security=True;TrustServerCertificate=True

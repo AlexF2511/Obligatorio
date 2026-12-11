@@ -4,8 +4,8 @@ namespace Obligatorio.Logica.Interfaces
 {
     public interface IContratacionLOGICA
     {
-        Contratacion GenerarContratacion(int idSolicitud);
-        void RegistrarPago(int idContratacion, Pago nuevoPago);
-        decimal CalcularSaldoPendiente(int idContratacion);
+        void GenerarContratacion(int idSolicitud, DateTime fechaInicio, DateTime fechaFin);
+        List<Contratacion> ObtenerTodos();
+        void AsignarEquipo(int idContratacion, int idDetalleContratacion, int idEquipo);
     }
 }
